@@ -39,3 +39,8 @@ Miro el guion y te propongo un estilo de `ESTILOS.md` (o uno por escena). Tú co
 node render.mjs out/tramo.mp4 <desde>-<hasta> 0.5    # renderiza un tramo de fotogramas
 node still.mjs out/foto_ <f1,f2,...> 0.5              # fotos fijas
 ```
+
+## Notas del render del estilo 01 (aprendidas en la prueba)
+- Renderizar con `inputProps: { post: { dpr: 1 } }` (ya está en `motor/render_plan.mjs`). A escala 0.5 sin eso, algunos fotogramas salían con la imagen encogida en la esquina superior izquierda.
+- Después de cada render: `python3 motor/qa.py <video.mp4>` lista los fotogramas con glitches (debe salir `glitches: []`).
+- Renderizar en local con tarjeta gráfica: en la nube (sin GPU) va a ~4 s por fotograma.

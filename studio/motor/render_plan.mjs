@@ -12,7 +12,8 @@ fs.mkdirSync(outDir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
 const chromiumOptions = { gl: "swangle" };
 const browserExecutable = "/opt/pw-browsers/chromium";
-const composition = await selectComposition({ serveUrl, id: "BridgeShort", chromiumOptions, browserExecutable });
+const inputProps = { post: { dpr: 1 } };
+const composition = await selectComposition({ serveUrl, id: "BridgeShort", chromiumOptions, browserExecutable, inputProps });
 const parts = [];
 let i = 0;
 for (const seg of plan.segments) {
@@ -22,7 +23,7 @@ for (const seg of plan.segments) {
   if (fs.existsSync(out)) { console.log("skip", out); continue; } // resumable
   const t0 = Date.now();
   await renderMedia({ composition, serveUrl, codec: "h264", crf: 18, outputLocation: out + ".tmp.mp4", frameRange: [seg.from, seg.to],
-    scale: Number(scale), chromiumOptions, browserExecutable, concurrency: 4, timeoutInMilliseconds: 300000, muted: true });
+    scale: Number(scale), chromiumOptions, browserExecutable, concurrency: 4, timeoutInMilliseconds: 300000, muted: true, inputProps });
   fs.renameSync(out + ".tmp.mp4", out);
   console.log(`seg ${i} (${seg.line}) frames ${seg.from}-${seg.to} done in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }
